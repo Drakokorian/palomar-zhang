@@ -1,0 +1,93 @@
+version: v0.4
+project:
+  name: Halving the conjectured LCM for distinct covering systems of minimum modulus 11
+  description: Two distinct lists of 278 congruences cover every integer with distinct moduli, minimum
+    modulus 11 and least common multiple 1,663,200. This is half the proposed minimum of 3,326,400.
+  authors:
+  - Daniel Cahill
+  license: MIT
+  responsible_maintainers:
+  - Daniel Cahill
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11B25
+sources:
+- title: Halving the conjectured LCM for distinct covering systems of minimum modulus 11
+  authors:
+  - Daniel Cahill
+  id: https://aixiv.online/abs/2612.11778v1
+  location: https://aixiv.online/abs/2612.11778v1
+  type: paper
+  relationship: formalizes
+  note: Daniel Cahill directed the work. AI contributions are recorded under automation.
+  license: unknown
+  author_endorsement: participated
+- title: Zhang, Definition 1 and Conjecture 1
+  id: https://arxiv.org/abs/2611.01282v1
+  type: paper
+  relationship: background
+  note: Specifies the exact minimum modulus.
+  authors:
+  - Jiheng Zhang
+related_formalizations:
+- id: https://aixiv.online/src/2612.11778v1
+  relationship: adapts
+  note: Port of the Lean 4.19.0 standalone proof with updated integer lemmas. The named witnesses
+    in the original proof supply the existential theorem.
+- id: https://aixiv.online/src/2612.11772v1
+  relationship: builds-on
+  note: The earlier Klein development supplied general integer and tree lemmas. The witnesses here
+    are for Zhang.
+status:
+  scope: The comparison proves existence of two unequal normalized lists with these properties.
+    It gives an upper bound and does not determine the true minimum or decide the conjectured values
+    at 8, 9 or 10.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI models (earlier versions unspecified)
+    - GPT-6
+    framework: OpenAI Codex
+    tool_setup: Lean 4.37.1 with its standard library. Lean tactics and kernel reduction, Lake builds,
+      axiom inspection and Comparator.
+    cost:
+      wall_time: not tracked
+      spend_usd: not tracked
+      hardware: Apple silicon for the port. Earlier hardware not tracked.
+    prompting_notes: Preserve the hypotheses and conclusions of the preprint and verify the port
+      against an isolated statement.
+  spend_usd: not tracked
+  notes: OpenAI systems contributed to the search, proof, formalization, checks and writing. OpenAI
+    Codex (GPT-6) ported the proof to Lean 4.37.1, prepared the standalone statement and ran local
+    checks. Daniel Cahill directed the research. No independent human peer review or priority determination
+    is claimed.
+fidelity:
+  divergences: The comparison proves existence of two unequal normalized lists with these properties.
+    It gives an upper bound and does not determine the true minimum or decide the conjectured values
+    at 8, 9 or 10.
+review:
+  status: self-assessed
+  reviewers: []
+  notes: Automated local checks of the named declarations, including Lean and Nanoda replay. No
+    separate human review is asserted.
+alignment:
+  namespace: Zhang
+  statements:
+  - source: Two witnesses for minimum modulus 11
+    lean: Zhang.smaller_lcm
+    module: Solution
+    status: proved
+    note: The comparison proves existence of two unequal normalized lists with these properties.
+      It gives an upper bound and does not determine the true minimum or decide the conjectured
+      values at 8, 9 or 10.
+acknowledgements: Lean contributors, Comparator and Nanoda developers. Source authors and AI assistance
+  are listed above.
